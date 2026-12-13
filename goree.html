@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Île de Gorée · Dakar Découverte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: {
+  titre: ['"Bricolage Grotesque"', 'sans-serif'],
+  texte: ['"Source Sans 3"', 'sans-serif'] } } } }
+</script>
+</head>
+<body class="flex min-h-screen flex-col bg-stone-50 font-texte text-slate-800">
+<header class="bg-teal-900">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
+    <a href="index.html" class="font-titre text-xl font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Dakar <span class="text-amber-300">Découverte</span></a>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" class="rounded-md border border-teal-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 md:hidden">Menu</button>
+    <nav id="menu" aria-label="Navigation principale" class="hidden w-full flex-col gap-1 md:flex md:w-auto md:flex-row md:items-center"><a href="index.html" class="rounded-md px-3 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 text-teal-50 hover:bg-white/10 hover:text-white">Accueil</a><a href="lieux.html" class="rounded-md px-3 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 bg-white/15 text-white">Les lieux</a><a href="proposer.html" class="rounded-md px-3 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 text-teal-50 hover:bg-white/10 hover:text-white">Proposer un lieu</a></nav>
+  </div>
+</header>
+<main class="flex-1">
+<section class="mx-auto max-w-5xl px-4 py-10">
+  <a href="lieux.html" class="inline-block rounded-md border border-teal-700 px-4 py-2 text-sm font-semibold text-teal-900 transition hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Retour à la liste</a>
+  <article class="mt-6 grid gap-8 md:grid-cols-2">
+    <img src="images/goree.svg" alt="Île de Gorée" class="h-64 w-full rounded-2xl object-cover shadow md:h-full">
+    <div class="flex flex-col gap-4">
+      <span class="w-fit rounded-full px-3 py-1 text-xs font-semibold bg-amber-100 text-amber-900">Culture</span>
+      <h1 class="font-titre text-3xl font-extrabold text-teal-950">Île de Gorée</h1>
+      <p class="text-slate-500">Baie de Dakar (traversée en chaloupe)</p>
+      <p class="max-w-prose leading-relaxed text-slate-700">À vingt minutes en chaloupe du port de Dakar, Gorée est une île sans voitures aux maisons ocre, rose et bleu. On y visite la Maison des Esclaves, qui rappelle l’histoire de la traite atlantique, puis on flâne entre les ateliers d’artistes, les placettes ombragées et la plage. Prévoyez une demi-journée.</p>
+      <div class="rounded-lg border border-amber-200 bg-amber-50 p-4">
+        <h2 class="font-titre font-bold text-amber-900">Horaires</h2>
+        <p class="mt-1 text-sm text-amber-950">Chaloupes tous les jours, plusieurs départs dans la journée (horaires à vérifier au port).</p>
+      </div>
+    </div>
+  </article>
+</section>
+</main>
+<footer class="bg-teal-950 text-teal-100">
+  <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+    <p>Dakar Découverte · TP Tailwind, décembre 2026</p>
+    <p class="text-teal-300">Horaires indicatifs, à vérifier avant de partir.</p>
+  </div>
+</footer>
+<script>
+  const b = document.getElementById('burger'), m = document.getElementById('menu');
+  b.addEventListener('click', () => {
+    const open = m.classList.toggle('hidden') === false;
+    m.classList.toggle('flex', open);
+    b.setAttribute('aria-expanded', open);
+  });
+</script>
+</body>
+</html>
