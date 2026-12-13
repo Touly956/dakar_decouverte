@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les lieux · Dakar Découverte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: {
+  titre: ['"Bricolage Grotesque"', 'sans-serif'],
+  texte: ['"Source Sans 3"', 'sans-serif'] } } } }
+</script>
+</head>
+<body class="flex min-h-screen flex-col bg-stone-50 font-texte text-slate-800">
+<header class="bg-teal-900">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
+    <a href="index.html" class="font-titre text-xl font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Dakar <span class="text-amber-300">Découverte</span></a>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" class="rounded-md border border-teal-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 md:hidden">Menu</button>
+    <nav id="menu" aria-label="Navigation principale" class="hidden w-full flex-col gap-1 md:flex md:w-auto md:flex-row md:items-center"><a href="index.html" class="rounded-md px-3 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 text-teal-50 hover:bg-white/10 hover:text-white">Accueil</a><a href="lieux.html" class="rounded-md px-3 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 bg-white/15 text-white">Les lieux</a><a href="proposer.html" class="rounded-md px-3 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 text-teal-50 hover:bg-white/10 hover:text-white">Proposer un lieu</a></nav>
+  </div>
+</header>
+<main class="flex-1">
+<section class="mx-auto max-w-6xl px-4 py-10">
+  <h1 class="font-titre text-3xl font-bold text-teal-950">Les lieux à découvrir</h1>
+  <p class="mt-2 text-slate-600">6 adresses pour commencer.</p>
+
+  <form class="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between" role="search" onsubmit="return false">
+    <div class="flex w-full flex-col gap-2 lg:max-w-md">
+      <label for="recherche" class="text-sm font-semibold">Rechercher un lieu par son nom</label>
+      <input id="recherche" type="search" placeholder="Ex. : Gorée" class="w-full rounded-md border border-stone-300 bg-white px-4 py-2 transition hover:border-teal-600 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+    </div>
+    <div class="flex flex-wrap gap-2" aria-label="Filtrer par catégorie">
+      <button type="button" class="rounded-full bg-teal-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2">Toutes</button>
+      <button type="button" class="rounded-full border border-teal-300 bg-white px-4 py-2 text-sm font-semibold text-teal-900 transition hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Culture</button><button type="button" class="rounded-full border border-teal-300 bg-white px-4 py-2 text-sm font-semibold text-teal-900 transition hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Nature</button><button type="button" class="rounded-full border border-teal-300 bg-white px-4 py-2 text-sm font-semibold text-teal-900 transition hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Loisirs</button><button type="button" class="rounded-full border border-teal-300 bg-white px-4 py-2 text-sm font-semibold text-teal-900 transition hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500">Restauration</button>
+    </div>
+  </form>
+
+  <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <article class="flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:shadow-md">
+      <img src="images/goree.svg" alt="Île de Gorée" class="h-44 w-full object-cover">
+      <div class="flex flex-1 flex-col gap-2 p-4">
+        <span class="w-fit rounded-full px-3 py-1 text-xs font-semibold bg-amber-100 text-amber-900">Culture</span>
+        <h3 class="font-titre text-lg font-bold text-teal-950">Île de Gorée</h3>
+        <p class="text-sm text-slate-500">Baie de Dakar (traversée en chaloupe)</p>
+        <p class="flex-1 text-slate-700">Île au bord de l’eau, ruelles colorées et Maison des Esclaves.</p>
+        <a href="goree.html" class="mt-2 inline-block rounded-md bg-teal-800 px-4 py-2 text-center text-sm font-semibold text-white transition hover:bg-teal-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2">Voir la fiche</a>
+      </div>
+    </article>
+    <article class="flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:shadow-md">
+      <img src="images/renaissance.svg" alt="Monument de la Renaissance africaine" class="h-44 w-full object-cover">
+      <div class="flex flex-1 flex-col gap-2 p-4">
+        <span class="w-fit rounded-full px-3 py-1 text-xs font-semibold bg-amber-100 text-amber-900">Culture</span>
+        <h3 class="font-titre text-lg font-bold text-teal-950">Monument de la Renaissance africaine</h3>
+        <p class="text-sm text-slate-500">Ouakam</p>
+        <p class="flex-1 text-slate-700">Statue monumentale sur la colline des Mamelles, vue sur la ville.</p>
+        <a href="renaissance.html" class="mt-2 inline-block rounded-md bg-teal-800 px-4 py-2 text-center text-sm font-semibold text-white transition hover:bg-teal-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2">Voir la fiche</a>
+      </div>
+    </article>
+    <article class="flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:shadow-md">
+      <img src="images/lac-rose.svg" alt="Lac Rose (Lac Retba)" class="h-44 w-full object-cover">
+      <div class="flex flex-1 flex-col gap-2 p-4">
+        <span class="w-fit rounded-full px-3 py-1 text-xs font-semibold bg-emerald-100 text-emerald-900">Nature</span>
+        <h3 class="font-titre text-lg font-bold text-teal-950">Lac Rose (Lac Retba)</h3>
+        <p class="text-sm text-slate-500">Niaga, Keur Massar</p>
+        <p class="flex-1 text-slate-700">Lac salé aux reflets roses, récolteurs de sel et dunes.</p>
+        <a href="lac-rose.html" class="mt-2 inline-block rounded-md bg-teal-800 px-4 py-2 text-center text-sm font-semibold text-white transition hover:bg-teal-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2">Voir la fiche</a>
+      </div>
+    </article>
+    <article class="flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:shadow-md">
+      <img src="images/ngor.svg" alt="Plage et île de Ngor" class="h-44 w-full object-cover">
+      <div class="flex flex-1 flex-col gap-2 p-4">
+        <span class="w-fit rounded-full px-3 py-1 text-xs font-semibold bg-sky-100 text-sky-900">Loisirs</span>
+        <h3 class="font-titre text-lg font-bold text-teal-950">Plage et île de Ngor</h3>
+        <p class="text-sm text-slate-500">Ngor, Almadies</p>
+        <p class="flex-1 text-slate-700">Baignade, surf et traversée en pirogue vers l’île de Ngor.</p>
+        <a href="ngor.html" class="mt-2 inline-block rounded-md bg-teal-800 px-4 py-2 text-center text-sm font-semibold text-white transition hover:bg-teal-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2">Voir la fiche</a>
+      </div>
+    </article>
+    <article class="flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:shadow-md">
+      <img src="images/soumbedioune.svg" alt="Quai de pêche de Soumbédioune" class="h-44 w-full object-cover">
+      <div class="flex flex-1 flex-col gap-2 p-4">
+        <span class="w-fit rounded-full px-3 py-1 text-xs font-semibold bg-rose-100 text-rose-900">Restauration</span>
+        <h3 class="font-titre text-lg font-bold text-teal-950">Quai de pêche de Soumbédioune</h3>
+        <p class="text-sm text-slate-500">Corniche Ouest, Médina</p>
+        <p class="flex-1 text-slate-700">Retour des pirogues, poisson frais grillé et artisanat voisin.</p>
+        <a href="soumbedioune.html" class="mt-2 inline-block rounded-md bg-teal-800 px-4 py-2 text-center text-sm font-semibold text-white transition hover:bg-teal-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2">Voir la fiche</a>
+      </div>
+    </article>
+    <article class="flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:shadow-md">
+      <img src="images/bandia.svg" alt="Réserve de Bandia" class="h-44 w-full object-cover">
+      <div class="flex flex-1 flex-col gap-2 p-4">
+        <span class="w-fit rounded-full px-3 py-1 text-xs font-semibold bg-emerald-100 text-emerald-900">Nature</span>
+        <h3 class="font-titre text-lg font-bold text-teal-950">Réserve de Bandia</h3>
+        <p class="text-sm text-slate-500">Près de Mbour, à environ une heure de Dakar</p>
+        <p class="flex-1 text-slate-700">Safari en véhicule : girafes, rhinocéros, zèbres et baobabs.</p>
+        <a href="bandia.html" class="mt-2 inline-block rounded-md bg-teal-800 px-4 py-2 text-center text-sm font-semibold text-white transition hover:bg-teal-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2">Voir la fiche</a>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+<footer class="bg-teal-950 text-teal-100">
+  <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+    <p>Dakar Découverte · TP Tailwind, décembre 2026</p>
+    <p class="text-teal-300">Horaires indicatifs, à vérifier avant de partir.</p>
+  </div>
+</footer>
+<script>
+  const b = document.getElementById('burger'), m = document.getElementById('menu');
+  b.addEventListener('click', () => {
+    const open = m.classList.toggle('hidden') === false;
+    m.classList.toggle('flex', open);
+    b.setAttribute('aria-expanded', open);
+  });
+</script>
+</body>
+</html>
